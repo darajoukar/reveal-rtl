@@ -19,6 +19,13 @@ test( 'clean Persian passes', () => {
 	assert.deepEqual( lintPersian( 'سیمین' ), [] );
 } );
 
+test( 'flags Latin punctuation after Persian text only', () => {
+	const issues = lintPersian( 'سلام, خوبی? بله; hello, world?' );
+	assert.deepEqual( issues.map( i => i.rule ), Array( 3 ).fill( 'latin-punctuation' ) );
+	assert.deepEqual( issues.map( i => i.suggestion ), [ '،', '؟', '؛' ] );
+	assert.deepEqual( lintPersian( 'سلام، خوبی؟ بله؛' ), [] );
+} );
+
 test( 'code is skipped and positions are 1-based', () => {
 	const text = 'خط اول\n```js\nconst ي = 1;\n```\n<code>ك</code> `ي`\nکتاب ها';
 	const issues = lintPersian( text );
