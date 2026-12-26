@@ -30,6 +30,13 @@ const RULES = [
 		suggest: m => '‌' + m[1]
 	},
 	{
+		id: 'latin-punctuation',
+		// "سلام, خوبی?" → "سلام، خوبی؟"
+		pattern: new RegExp( `(?<=[${ LETTER }])[,;?]`, 'g' ),
+		message: 'Latin punctuation after Persian text: use «،» «؛» «؟»',
+		suggest: m => ( { ',': '،', ';': '؛', '?': '؟' } )[ m[0] ]
+	},
+	{
 		id: 'mixed-digits',
 		// One number written with two digit sets, e.g. "۱4".
 		pattern: /(?=[0-9۰-۹٠-٩]*[0-9])(?=[0-9۰-۹٠-٩]*[۰-۹٠-٩])[0-9۰-۹٠-٩]{2,}/g,
