@@ -2,17 +2,26 @@
 
 # reveal-rtl
 
-**Right-to-left presentations with [reveal.js](https://revealjs.com) 6 — Persian, Arabic and more**
+**Right-to-left presentations with reveal.js 6 — Persian, Arabic and more**
 
 <span dir="rtl">**ارائه‌های راست‌به‌چپ با reveal.js** · <b lang="ar">عروض تقديمية من اليمين إلى اليسار مع reveal.js</b></span>
 
 [![npm](https://img.shields.io/npm/v/reveal-rtl?color=c2410c)](https://www.npmjs.com/package/reveal-rtl)
 [![CI](https://github.com/darajoukar/reveal-rtl/actions/workflows/ci.yml/badge.svg)](https://github.com/darajoukar/reveal-rtl/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/reveal-rtl?color=1d3557)](LICENSE)
 
-[**Website**](https://darajoukar.github.io/reveal-rtl/) · [**Live demo**](https://darajoukar.github.io/reveal-rtl/demo/) · [Markdown demo](https://darajoukar.github.io/reveal-rtl/demo/markdown.html) · [Gallery](https://darajoukar.github.io/reveal-rtl/gallery/) · [npm](https://www.npmjs.com/package/reveal-rtl)
+<a href="https://darajoukar.github.io/reveal-rtl/demo/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/demo-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/demo-light.svg" alt="Live demo"></picture></a>
+<a href="https://darajoukar.github.io/reveal-rtl/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/website-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/website-light.svg" alt="Website"></picture></a>
+<a href="https://darajoukar.github.io/reveal-rtl/demo/markdown.html"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/markdown-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/markdown-light.svg" alt="Markdown demo"></picture></a>
+<a href="https://darajoukar.github.io/reveal-rtl/gallery/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/gallery-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/gallery-light.svg" alt="Gallery"></picture></a>
+<a href="https://www.npmjs.com/package/reveal-rtl"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/npm-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/npm-light.svg" alt="npm"></picture></a>
 
-[English](#english) · [فارسی](#فارسی) · <a href="#العربية" lang="ar">العربية</a>
+<a href="#english"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/to-en-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/to-en-light.svg" alt="English"></picture></a>
+<a href="#فارسی"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/to-fa-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/to-fa-light.svg" alt="فارسی"></picture></a>
+<a href="#العربية" lang="ar"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/to-ar-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/to-ar-light.svg" alt="العربية"></picture></a>
+
+<a name="chip-javascript"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/chip-javascript-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/chip-javascript-light.svg" alt="JavaScript"></picture></a>
+<a name="chip-reveal"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/chip-reveal-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/chip-reveal-light.svg" alt="reveal.js"></picture></a>
+<a name="chip-rtl"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/chip-rtl-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/chip-rtl-light.svg" alt="Persian and Arabic"></picture></a>
 
 <img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/demo.gif" alt="reveal-rtl in action: slide list search, pen, laser pointer and theme switch" width="720">
 
@@ -22,7 +31,7 @@
 
 ---
 
-## Quick start
+## <a name="icon-setup" id="quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/icon-setup-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/icon-setup-light.svg" alt=""></picture></a> Quick start
 
 Start a new presentation in one command (one `index.html`, slides in Markdown):
 
@@ -84,7 +93,7 @@ Reveal.initialize({ plugins: [ RevealNotes, RevealRTL(), RevealRTLUI() ] });
 
 <a id="english"></a>
 
-## English
+## <a name="icon-en"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/icon-languages-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/icon-languages-light.svg" alt=""></picture></a> English
 
 ### Two plugins
 
@@ -230,7 +239,7 @@ If Playwright's Chromium download is unavailable, use an installed browser: `PW_
 
 <a id="فارسی"></a>
 
-## فارسی
+## <a name="icon-fa"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/icon-languages-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/icon-languages-light.svg" alt=""></picture></a> فارسی
 
 <div dir="rtl">
 
@@ -339,7 +348,7 @@ npx reveal-rtl-lint slides/
 <!-- reveal-rtl-lint-disable -->
 <a id="العربية"></a>
 
-## العربية
+## <a name="icon-ar"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/icon-languages-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/icon-languages-light.svg" alt=""></picture></a> العربية
 
 
 
@@ -426,6 +435,11 @@ npm create reveal-rtl my-talk -- --lang ar
 
 <div align="center">
 
-MIT © Dara Joukar · Vazirmatn font: [SIL OFL 1.1](fonts/OFL.txt) · Built on [reveal.js](https://revealjs.com)
+MIT © Dara Joukar · Vazirmatn font: SIL OFL 1.1 · Built on reveal.js
+
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/license-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/license-light.svg" alt="MIT License"></picture></a>
+<a href="fonts/OFL.txt"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/font-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/font-light.svg" alt="Vazirmatn font license"></picture></a>
+<a href="https://revealjs.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/revealjs-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/revealjs-light.svg" alt="reveal.js"></picture></a>
+<a href="https://github.com/darajoukar/reveal-rtl/issues/new/choose"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/report-dark.svg"><img src="https://raw.githubusercontent.com/darajoukar/reveal-rtl/main/docs/ui/report-light.svg" alt="Report a problem"></picture></a>
 
 </div>
