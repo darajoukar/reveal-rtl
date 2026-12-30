@@ -36,6 +36,13 @@ test( 'flags a space before punctuation in Persian text', () => {
 	assert.deepEqual( lintPersian( 'تابع `x`، کلاس .fragment و عکس ![نما](a.png) با ?print-pdf :) ...' ), [] );
 } );
 
+test( 'space before punctuation: brackets, tags and emphasis', () => {
+	const flagged = [ 'متن (فارسی) !', 'متن (English) ،', '[پیوند](https://example.com) ،', '<b>سلام</b> ،', '<b><i>سلام</i></b> .', '**سلام** ؟', '(<em>سلام</em>) ،' ];
+	for( const text of flagged ) assert.deepEqual( rules( text ), [ 'space-before-punctuation' ], text );
+	const clean = [ '(English) !', '[link](https://example.com) !', '<b>hello</b> .', '**hello** ?', 'تابع <code>x</code> ،', '<b>سلام</b>، **سلام**؟' ];
+	for( const text of clean ) assert.deepEqual( rules( text ), [], text );
+} );
+
 test( 'code is skipped and positions are 1-based', () => {
 	const text = 'خط اول\n```js\nconst ي = 1;\n```\n<code>ك</code> `ي`\nکتاب ها';
 	const issues = lintPersian( text );
