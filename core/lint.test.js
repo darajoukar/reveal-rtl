@@ -26,6 +26,16 @@ test( 'flags Latin punctuation after Persian text only', () => {
 	assert.deepEqual( lintPersian( 'سلام، خوبی؟ بله؛' ), [] );
 } );
 
+test( 'flags a space before punctuation in Persian text', () => {
+	const issues = lintPersian( 'سلام ، خوبی ؟ سال ۱۴۰۴ . «بله» !' );
+	assert.deepEqual( issues.map( i => i.rule ), Array( 4 ).fill( 'space-before-punctuation' ) );
+	assert.deepEqual( issues.map( i => i.suggestion ), [ '،', '؟', '.', '!' ] );
+	assert.deepEqual( rules( '<p>پایان .</p>' ), [ 'space-before-punctuation' ] );
+	assert.deepEqual( lintPersian( 'سلام، خوبی؟ hello , world !' ), [] );
+	// Masked code, class names, images, addresses, emoticons and ellipses are fine
+	assert.deepEqual( lintPersian( 'تابع `x`، کلاس .fragment و عکس ![نما](a.png) با ?print-pdf :) ...' ), [] );
+} );
+
 test( 'code is skipped and positions are 1-based', () => {
 	const text = 'خط اول\n```js\nconst ي = 1;\n```\n<code>ك</code> `ي`\nکتاب ها';
 	const issues = lintPersian( text );

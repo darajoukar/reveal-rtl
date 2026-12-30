@@ -37,6 +37,15 @@ const RULES = [
 		suggest: m => ( { ',': '،', ';': '؛', '?': '؟' } )[ m[0] ]
 	},
 	{
+		id: 'space-before-punctuation',
+		// "سلام ، خوبی ؟" → "سلام، خوبی؟"
+		// Exactly one space: masked code is a longer run of spaces, so "تابع `x`، …" is not reported.
+		// Marks shared with code and Markdown (".fragment", "![…]", "?print-pdf") count only at the end of a word.
+		pattern: new RegExp( `(?<=[${ LETTER }۰-۹»)]) ([،؛؟]|[.,;:?!](?=\\s|<|$))`, 'g' ),
+		message: 'Space before punctuation: remove it',
+		suggest: m => m[1]
+	},
+	{
 		id: 'mixed-digits',
 		// One number written with two digit sets, e.g. "۱4".
 		pattern: /(?=[0-9۰-۹٠-٩]*[0-9])(?=[0-9۰-۹٠-٩]*[۰-۹٠-٩])[0-9۰-۹٠-٩]{2,}/g,
