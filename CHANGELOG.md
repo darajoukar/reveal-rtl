@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.6 — 2026-12-31
 
 - **Persian text checker**: `reveal-rtl-lint` also reports Latin `,` `;` `?` after Persian text.
 - **Persian text checker**: `reveal-rtl-lint` also reports a space before punctuation (`سلام ،` → `سلام،`).
