@@ -2,6 +2,9 @@
 
 const LETTER = 'آ-ی';
 
+// Closing tags and Markdown emphasis between a word and what follows it: "<b>سلام</b>", "**سلام**".
+const CLOSING = '(?:</\\w+>|[*_])*';
+
 const RULES = [
 	{
 		id: 'arabic-yeh',
@@ -35,6 +38,16 @@ const RULES = [
 		pattern: new RegExp( `(?<=[${ LETTER }])[,;?]`, 'g' ),
 		message: 'Latin punctuation after Persian text: use «،» «؛» «؟»',
 		suggest: m => ( { ',': '،', ';': '؛', '?': '؟' } )[ m[0] ]
+	},
+	{
+		id: 'space-before-punctuation',
+		// "سلام ، خوبی ؟" → "سلام، خوبی؟"
+		// Exactly one space: masked code is a longer run of spaces, so "تابع `x`، …" is not reported.
+		// Latin marks count only after Persian text, so "(English) !" and "[link](url) !" are not reported,
+		// and only at the end of a word, because code and Markdown use them too (".fragment", "![…]", "?print-pdf").
+		pattern: new RegExp( `(?<=[${ LETTER }۰-۹»)]${ CLOSING }) ([،؛؟])|(?<=[${ LETTER }۰-۹»]\\)?${ CLOSING }) ([.,;:?!])(?=\\s|<|$)`, 'g' ),
+		message: 'Space before punctuation: remove it',
+		suggest: m => m[1] || m[2]
 	},
 	{
 		id: 'mixed-digits',
