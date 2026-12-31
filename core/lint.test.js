@@ -52,6 +52,19 @@ test( 'flags more than one space between Persian words', () => {
 	for( const text of clean ) assert.deepEqual( rules( text ), [], text );
 } );
 
+test( 'spaces next to block tags are fine, next to inline tags are not', () => {
+	const clean = [ '<td>سلام</td>  <td>دنیا</td>', '<li>سلام</li>  <li>دنیا</li>', '<p>سلام</p>  <p class="x">دنیا</p>', '<div>سلام</div>  دنیا', 'سلام  <div>دنیا</div>', '<td><b>سلام</b></td>  <td><b>دنیا</b></td>', 'سلام  <br>دنیا' ];
+	for( const text of clean ) assert.deepEqual( rules( text ), [], text );
+	const flagged = [ '<b>سلام</b>  دنیا', '<td>سلام  دنیا</td>', '<li><a href="#">سلام</a>  <em>دنیا</em></li>', '<SPAN>سلام</SPAN>  دنیا' ];
+	for( const text of flagged ) assert.deepEqual( rules( text ), [ 'double-space' ], text );
+} );
+
+test( 'space before punctuation: more than one space', () => {
+	for( const text of [ 'سلام  ،', 'سلام   ؟', '<b>سلام</b>  .' ] ) assert.deepEqual( rules( text ), [ 'space-before-punctuation' ], text );
+	assert.equal( lintPersian( 'سلام  ،' )[0].suggestion, '،' );
+	assert.deepEqual( rules( 'تابع `x`، تابع `x` ، سلام  .fragment' ), [] );
+} );
+
 test( 'code is skipped and positions are 1-based', () => {
 	const text = 'خط اول\n```js\nconst ي = 1;\n```\n<code>ك</code> `ي`\nکتاب ها';
 	const issues = lintPersian( text );

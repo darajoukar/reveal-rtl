@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- **Persian text checker**: `reveal-rtl-lint` also reports more than one space between Persian words (`سلام  دنیا` → `سلام دنیا`).
+- **Persian text checker**: `reveal-rtl-lint` also reports more than one space between Persian words (`سلام  دنیا` → `سلام دنیا`), and two or more spaces before punctuation.
 
 ## 0.5.6 — 2026-12-31
 

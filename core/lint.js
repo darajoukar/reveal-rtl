@@ -5,8 +5,11 @@ const LETTER = 'آ-ی';
 // Closing tags and Markdown emphasis between a word and what follows it: "<b>سلام</b>", "**سلام**".
 const CLOSING = '(?:</\\w+>|[*_])*';
 
-// What can stand between a space and the next word: "<b>سلام", "**سلام", "«سلام", "(سلام".
-const OPENING = '(?:<\\w+[^>]*>|[*_«(])*';
+// The same for spaces between words, but only tags that stay in the line of text: spaces next to
+// block tags ("</td>  <td>", "</li>  <li>") never show on the page.
+const INLINE = '(?:a|abbr|b|bdi|bdo|cite|del|dfn|em|font|i|ins|label|mark|q|s|small|span|strong|sub|sup|time|u)';
+const INLINE_CLOSING = `(?:</${ INLINE }>|[*_])*`;
+const INLINE_OPENING = `(?:<${ INLINE }(?:\\s[^>]*)?>|[*_«(])*`;
 
 const RULES = [
 	{
@@ -47,7 +50,7 @@ const RULES = [
 		// "سلام ، خوبی ؟" → "سلام، خوبی؟"
 		// Latin marks count only after Persian text, so "(English) !" and "[link](url) !" are not reported,
 		// and only at the end of a word, because code and Markdown use them too (".fragment", "![…]", "?print-pdf").
-		pattern: new RegExp( `(?<=[${ LETTER }۰-۹»)]${ CLOSING }) ([،؛؟])|(?<=[${ LETTER }۰-۹»]\\)?${ CLOSING }) ([.,;:?!])(?=\\s|<|$)`, 'g' ),
+		pattern: new RegExp( `(?<=[${ LETTER }۰-۹»)]${ CLOSING }) +([،؛؟])|(?<=[${ LETTER }۰-۹»]\\)?${ CLOSING }) +([.,;:?!])(?=\\s|<|$)`, 'g' ),
 		message: 'Space before punctuation: remove it',
 		suggest: m => m[1] || m[2]
 	},
@@ -56,7 +59,7 @@ const RULES = [
 		// "سلام  دنیا" → "سلام دنیا"
 		// Only between Persian words on one line, so indentation, table cells and the two spaces
 		// that end a Markdown line are not reported.
-		pattern: new RegExp( `(?<=(?:[${ LETTER }۰-۹»،؛؟]|[${ LETTER }][.:!])${ CLOSING }) {2,}(?=${ OPENING }[${ LETTER }۰-۹])`, 'g' ),
+		pattern: new RegExp( `(?<=(?:[${ LETTER }۰-۹»،؛؟]|[${ LETTER }][.:!])${ INLINE_CLOSING }) {2,}(?=${ INLINE_OPENING }[${ LETTER }۰-۹])`, 'gi' ),
 		message: 'More than one space between words: use one',
 		suggest: () => ' '
 	},
