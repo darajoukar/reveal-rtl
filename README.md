@@ -112,7 +112,7 @@ Reveal.initialize({ plugins: [ RevealNotes, RevealRTL(), RevealRTLUI() ] });
 - **Jalali dates**: `<time data-jalali></time>` (today) or `<time data-jalali datetime="2025-03-21"></time>`; **Hijri (lunar) dates** with `<time data-hijri></time>`, in the UI language
 - Localized, RTL **keyboard help** (`?`), **on-slide notes** and **speaker view** (`S`, mirrored layout)
 - **Jump to slide** (`G`) accepts Persian/Arabic digits
-- Tested on all 14 reveal.js themes plus the two bundled ones
+- Tested on all 14 reveal.js themes plus the three bundled ones
 
 ### RevealRTLUI features
 
@@ -159,7 +159,7 @@ Reveal.initialize({ plugins: [ RevealNotes, RevealRTL(), RevealRTLUI() ] });
 
 ### Themes
 
-Two themes built from the reveal.js theme template, tuned for Persian/Arabic: `themes/parsi-light.css` and `themes/parsi-dark.css`. Use them in place of a reveal.js theme. All 14 reveal.js themes work too.
+Choose `themes/parsi-light.css`, `themes/parsi-dark.css` or `themes/parsi-contrast.css` in place of a reveal.js theme. All three use line spacing tuned for Persian and Arabic. For projectors in bright rooms, **Parsi high contrast** uses black text, navy headings and blue links on white. All 14 reveal.js themes work too.
 
 ### Images, backgrounds and icons
 
@@ -284,7 +284,7 @@ npm install reveal.js reveal-rtl
 
 ### تم‌ها
 
-دو تم مخصوص فارسی و عربی: **پارسی روشن** (`themes/parsi-light.css`) و **پارسی تیره** (`themes/parsi-dark.css`). همه‌ی ۱۴ تم reveal.js هم کار می‌کنند.
+برای اسلایدهای فارسی و عربی می‌توانید از تم‌های **پارسی روشن** (`themes/parsi-light.css`)، **پارسی تیره** (`themes/parsi-dark.css`) و **پارسی پرکنتراست** (`themes/parsi-contrast.css`) استفاده کنید. برای نمایش با ویدئوپروژکتور در اتاق‌های روشن، تم پرکنتراست را انتخاب کنید. همه‌ی ۱۴ تم reveal.js هم کار می‌کنند.
 
 ### عکس، پس‌زمینه و آیکن
 
@@ -397,6 +397,8 @@ Reveal.initialize({
 - التكبير والتصغير، **اختيار السمة**، الساعة، الملاحظات، نافذة المتحدث، ملء الشاشة
 - **التصدير**: PDF وJSON وMarkdown وHTML و**HTML دون اتصال في ملف واحد** وملاحظات المتحدث
 - إخفاء شريط الأدوات وإظهاره (`T`)؛ تخطيط مضغوط على الهاتف
+
+للعرض في غرفة مضيئة، اختر سمة **Parsi high contrast** (`themes/parsi-contrast.css`) بنص أسود وعناوين كحلية وروابط زرقاء على خلفية بيضاء.
 
 </div>
 
