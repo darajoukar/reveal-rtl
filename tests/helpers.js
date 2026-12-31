@@ -9,13 +9,17 @@ export const DEMO = '/demo/';
 // node_modules (same bytes, so SRI still passes) and stub the font CSS, so tests run offline and fast.
 const REVEAL_CDN = /^https:\/\/cdn\.jsdelivr\.net\/npm\/reveal\.js@6\.0\.2\/(.+)$/;
 
+export async function routeOffline( target ) {
+	await target.route( REVEAL_CDN, route => {
+		const file = route.request().url().match( REVEAL_CDN )[1];
+		return route.fulfill( { path: path.resolve( 'node_modules/reveal.js', file ) } );
+	} );
+	await target.route( /fonts\.(googleapis|gstatic)\.com/, route => route.fulfill( { contentType: 'text/css', body: '' } ) );
+}
+
 export const test = base.extend( {
 	context: async ( { context }, use ) => {
-		await context.route( REVEAL_CDN, route => {
-			const file = route.request().url().match( REVEAL_CDN )[1];
-			return route.fulfill( { path: path.resolve( 'node_modules/reveal.js', file ) } );
-		} );
-		await context.route( /fonts\.(googleapis|gstatic)\.com/, route => route.fulfill( { contentType: 'text/css', body: '' } ) );
+		await routeOffline( context );
 		await use( context );
 	}
 } );

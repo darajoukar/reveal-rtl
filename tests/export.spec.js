@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import { test, expect, openDemo, wake, toolbarButton } from './helpers.js';
+import { test, expect, openDemo, routeOffline, wake, toolbarButton } from './helpers.js';
 
 async function exportItem( page, label ) {
 	await wake( page );
@@ -106,7 +106,11 @@ test( 'PDF export opens the print view and prints it', async ( { page, context }
 	await expect( popup.locator( '.rtlui-toolbar' ) ).toHaveCount( 0 );
 } );
 
-test( 'slide image export: PNG of the slide with the pen drawing, without the toolbar', async ( { page } ) => {
+test( 'slide image export: PNG of the slide with the pen drawing, without the toolbar', async ( { browser, baseURL, locale } ) => {
+	// A real window size: the browser's "sharing this tab" bar makes the page shorter while capturing,
+	// and an emulated viewport would not follow, so the picture would be cut off.
+	const page = await browser.newPage( { baseURL, locale, viewport: null, deviceScaleFactor: undefined, isMobile: undefined } );
+	await routeOffline( page );
 	await openDemo( page );
 	// Needs a browser that can auto-accept tab capture (full Chromium/Edge with --auto-accept-this-tab-capture).
 	const canCapture = await page.evaluate( async () => {
@@ -124,29 +128,41 @@ test( 'slide image export: PNG of the slide with the pen drawing, without the to
 	await page.mouse.up();
 	await page.keyboard.press( 'd' );
 
+	// Page size at the end of the capture, while the sharing bar is still there.
+	await page.evaluate( () => {
+		const reveal = document.querySelector( '.reveal' );
+		new MutationObserver( () => {
+			if( !reveal.classList.contains( 'rtlui-capturing' ) ) window.__captured ??= window.__capturing && { width: innerWidth, height: innerHeight };
+			else window.__capturing = true;
+		} ).observe( reveal, { attributeFilter: [ 'class' ] } );
+	} );
 	const item = await exportItem( page, 'تصویر این اسلاید (PNG)' );
 	const [ download ] = await Promise.all( [ page.waitForEvent( 'download' ), item.click() ] );
 	expect( download.suggestedFilename() ).toMatch( /-slide-1\.png$/ );
 	const png = ( await fs.readFile( await download.path() ) ).toString( 'base64' );
 
-	// Decode in the page and sample pixels: red ink on the stroke, no toolbar at the bottom center.
-	const viewport = page.viewportSize();
-	const sample = await page.evaluate( async ( { png, viewport } ) => {
+	// Decode in the page: red ink somewhere on the slide, no toolbar at the bottom center.
+	const sample = await page.evaluate( async png => {
 		const bitmap = await createImageBitmap( await ( await fetch( `data:image/png;base64,${ png }` ) ).blob() );
 		const canvas = new OffscreenCanvas( bitmap.width, bitmap.height );
 		const ctx = canvas.getContext( '2d' );
 		ctx.drawImage( bitmap, 0, 0 );
-		const sx = bitmap.width / viewport.width, sy = bitmap.height / viewport.height;
-		const at = ( x, y ) => [ ...ctx.getImageData( Math.round( x * sx ), Math.round( y * sy ), 1, 1 ).data ];
+		const captured = window.__captured;
+		const scale = bitmap.width / captured.width;
+		const at = ( x, y ) => [ ...ctx.getImageData( Math.round( x * scale ), Math.round( y * scale ), 1, 1 ).data ];
+		const { data } = ctx.getImageData( 0, 0, bitmap.width, bitmap.height );
+		let ink = 0;
+		for( let i = 0; i < data.length; i += 4 ) if( data[i] > 180 && data[i + 1] < 120 && data[i + 2] < 120 ) ink++;
 		const toolbar = document.querySelector( '.rtlui-toolbar' ).getBoundingClientRect();
-		return { width: bitmap.width, height: bitmap.height, ink: at( 500, 125 ), toolbarSpot: at( toolbar.left + 20, toolbar.top + toolbar.height / 2 ), background: at( 10, viewport.height / 2 ) };
-	}, { png, viewport } );
+		const fromBottom = innerHeight - toolbar.top - toolbar.height / 2;
+		return { width: bitmap.width, height: bitmap.height, captured, ink, toolbarSpot: at( toolbar.left + 20, captured.height - fromBottom ), background: at( 10, captured.height / 2 ) };
+	}, png );
 
-	expect( sample.width / sample.height ).toBeCloseTo( viewport.width / viewport.height, 1 );
-	const [ r, g, b ] = sample.ink;
-	expect( r > 180 && g < 120 && b < 120 ).toBe( true ); // pen red
+	expect( sample.width / sample.height ).toBeCloseTo( sample.captured.width / sample.captured.height, 1 );
+	expect( sample.ink ).toBeGreaterThan( 200 ); // pen red
 	expect( sample.toolbarSpot.slice( 0, 3 ) ).toEqual( sample.background.slice( 0, 3 ) ); // toolbar hidden
 	await expect( page.locator( '.reveal' ) ).not.toHaveClass( /rtlui-capturing/ );
+	await page.close();
 } );
 
 test( 'offline HTML inlines slide background images and lazy images', async ( { page } ) => {
