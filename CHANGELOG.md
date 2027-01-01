@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added the **Parsi high contrast** theme for projecting slides in bright rooms.
+
 ## 0.5.6 — 2026-12-31
 
 - **Persian text checker**: `reveal-rtl-lint` also reports Latin `,` `;` `?` after Persian text.

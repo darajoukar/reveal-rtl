@@ -58,6 +58,22 @@ const themes = {
 			'--r-overlay-element-bg-color': '240, 240, 240',
 			'--r-overlay-element-fg-color': '0, 0, 0'
 		}
+	},
+	'parsi-contrast': {
+		title: 'پارسی پرکنتراست — Parsi high contrast',
+		vars: {
+			'--r-background': '#ffffff',
+			'--r-background-color': '#ffffff',
+			'--r-main-color': '#000000',
+			'--r-heading-color': '#001536',
+			'--r-link-color': '#004ed4',
+			'--r-link-color-dark': '#002888',
+			'--r-link-color-hover': '#b30055',
+			'--r-selection-background-color': '#001536',
+			'--r-selection-color': '#ffffff',
+			'--r-overlay-element-bg-color': '0, 0, 0',
+			'--r-overlay-element-fg-color': '255, 255, 255'
+		}
 	}
 };
 
