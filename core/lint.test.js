@@ -19,6 +19,13 @@ test( 'clean Persian passes', () => {
 	assert.deepEqual( lintPersian( 'سیمین' ), [] );
 } );
 
+test( 'flags a space before the ezafe «ی» after «ه»', () => {
+	for( const text of [ 'خانه ی من', 'نامه ی او', 'بزرگ‌ترین خانه ی شهر' ] ) assert.deepEqual( rules( text ), [ 'zwnj-yeh' ], text );
+	assert.equal( lintPersian( 'خانه ی من' )[0].suggestion, '‌ی' );
+	const clean = [ 'خانه‌ی من', 'خانه یک', 'به یاد', 'نامه‌ای', 'می‌رود', 'کتاب‌ها', 'سیمین' ];
+	for( const text of clean ) assert.deepEqual( rules( text ), [], text );
+} );
+
 test( 'flags Latin punctuation after Persian text only', () => {
 	const issues = lintPersian( 'سلام, خوبی? بله; hello, world?' );
 	assert.deepEqual( issues.map( i => i.rule ), Array( 3 ).fill( 'latin-punctuation' ) );

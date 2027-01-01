@@ -220,7 +220,7 @@ The repo ships an Agent Skill, **`rtl-slides`**, that teaches Claude to build re
 npx reveal-rtl-lint slides/            # files or folders; .html and .md
 ```
 
-Reports Arabic `ي`/`ك` instead of Persian `ی`/`ک`, a space where a zero-width non-joiner belongs (`می رود` → `می‌رود`, `کتاب ها` → `کتاب‌ها`), Latin punctuation after Persian text (`سلام,` → `سلام،`), a space before punctuation (`سلام ،` → `سلام،`), more than one space between words, numbers mixing digit sets (`۱4`) and Arabic-Indic digits in Persian text. It only reports — nothing is changed — and exits with code 1 when it finds something (handy in CI). Code, elements with another `lang` (e.g. `lang="ar"`) and text between `<!-- reveal-rtl-lint-disable -->` and `<!-- reveal-rtl-lint-enable -->` are skipped.
+Reports Arabic `ي`/`ك` instead of Persian `ی`/`ک`, a space where a zero-width non-joiner belongs (`می رود` → `می‌رود`, `کتاب ها` → `کتاب‌ها`, `خانه ی` → `خانه‌ی`), Latin punctuation after Persian text (`سلام,` → `سلام،`), a space before punctuation (`سلام ،` → `سلام،`), more than one space between words, numbers mixing digit sets (`۱4`) and Arabic-Indic digits in Persian text. It only reports — nothing is changed — and exits with code 1 when it finds something (handy in CI). Code, elements with another `lang` (e.g. `lang="ar"`) and text between `<!-- reveal-rtl-lint-disable -->` and `<!-- reveal-rtl-lint-enable -->` are skipped.
 
 ### Development
 
@@ -338,7 +338,7 @@ npx reveal-rtl-lint slides/
 <div dir="rtl">
 
 <!-- reveal-rtl-lint-disable --> <!-- the wrong examples below are on purpose -->
-این ابزار «ي» و «ك» عربی، فاصله به‌جای نیم‌فاصله (مثل «می رود» و «کتاب ها»)، نشانه‌گذاری لاتین بعد از متن فارسی (مثل «سلام,»)، فاصله پیش از نشانه‌گذاری (مثل «سلام ،»)، بیش از یک فاصله بین واژه‌ها، عددهایی که ارقام فارسی و لاتین را قاطی کرده‌اند (مثل «۱4») و ارقام عربی در متن فارسی را گزارش می‌کند. فقط هشدار می‌دهد و چیزی را تغییر نمی‌دهد. کد و بخش‌هایی با `lang="ar"` بررسی نمی‌شوند.
+این ابزار «ي» و «ك» عربی، فاصله به‌جای نیم‌فاصله (مثل «می رود»، «کتاب ها» و «خانه ی»)، نشانه‌گذاری لاتین بعد از متن فارسی (مثل «سلام,»)، فاصله پیش از نشانه‌گذاری (مثل «سلام ،»)، بیش از یک فاصله بین واژه‌ها، عددهایی که ارقام فارسی و لاتین را قاطی کرده‌اند (مثل «۱4») و ارقام عربی در متن فارسی را گزارش می‌کند. فقط هشدار می‌دهد و چیزی را تغییر نمی‌دهد. کد و بخش‌هایی با `lang="ar"` بررسی نمی‌شوند.
 <!-- reveal-rtl-lint-enable -->
 
 </div>

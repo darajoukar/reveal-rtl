@@ -4,6 +4,7 @@
 
 - Added the **Parsi high contrast** theme for projecting slides in bright rooms.
 - **Persian text checker**: `reveal-rtl-lint` also reports more than one space between Persian words (`سلام  دنیا` → `سلام دنیا`), and two or more spaces before punctuation.
+- **Persian text checker**: `reveal-rtl-lint` also reports a space before the ezafe «ی» after «ه» (`خانه ی` → `خانه‌ی`).
 
 ## 0.5.6 — 2026-12-31
 

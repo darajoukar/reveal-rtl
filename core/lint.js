@@ -39,6 +39,13 @@ const RULES = [
 		suggest: m => '‌' + m[1]
 	},
 	{
+		id: 'zwnj-yeh',
+		// "خانه ی" → "خانه‌ی"
+		pattern: new RegExp( `(?<=ه) ی(?![${ LETTER }\\u200c])`, 'g' ),
+		message: 'Space before «ی»: use a zero-width non-joiner (نیم‌فاصله)',
+		suggest: () => '‌ی'
+	},
+	{
 		id: 'latin-punctuation',
 		// "سلام, خوبی?" → "سلام، خوبی؟"
 		pattern: new RegExp( `(?<=[${ LETTER }])[,;?]`, 'g' ),
