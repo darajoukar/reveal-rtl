@@ -5,6 +5,12 @@ const LETTER = 'آ-ی';
 // Closing tags and Markdown emphasis between a word and what follows it: "<b>سلام</b>", "**سلام**".
 const CLOSING = '(?:</\\w+>|[*_])*';
 
+// The same for spaces between words, but only tags that stay in the line of text: spaces next to
+// block tags ("</td>  <td>", "</li>  <li>") never show on the page.
+const INLINE = '(?:a|abbr|b|bdi|bdo|cite|del|dfn|em|font|i|ins|label|mark|q|s|small|span|strong|sub|sup|time|u)';
+const INLINE_CLOSING = `(?:</${ INLINE }>|[*_])*`;
+const INLINE_OPENING = `(?:<${ INLINE }(?:\\s[^>]*)?>|[*_«(])*`;
+
 const RULES = [
 	{
 		id: 'arabic-yeh',
@@ -42,12 +48,20 @@ const RULES = [
 	{
 		id: 'space-before-punctuation',
 		// "سلام ، خوبی ؟" → "سلام، خوبی؟"
-		// Exactly one space: masked code is a longer run of spaces, so "تابع `x`، …" is not reported.
 		// Latin marks count only after Persian text, so "(English) !" and "[link](url) !" are not reported,
 		// and only at the end of a word, because code and Markdown use them too (".fragment", "![…]", "?print-pdf").
-		pattern: new RegExp( `(?<=[${ LETTER }۰-۹»)]${ CLOSING }) ([،؛؟])|(?<=[${ LETTER }۰-۹»]\\)?${ CLOSING }) ([.,;:?!])(?=\\s|<|$)`, 'g' ),
+		pattern: new RegExp( `(?<=[${ LETTER }۰-۹»)]${ CLOSING }) +([،؛؟])|(?<=[${ LETTER }۰-۹»]\\)?${ CLOSING }) +([.,;:?!])(?=\\s|<|$)`, 'g' ),
 		message: 'Space before punctuation: remove it',
 		suggest: m => m[1] || m[2]
+	},
+	{
+		id: 'double-space',
+		// "سلام  دنیا" → "سلام دنیا"
+		// Only between Persian words on one line, so indentation, table cells and the two spaces
+		// that end a Markdown line are not reported.
+		pattern: new RegExp( `(?<=(?:[${ LETTER }۰-۹»،؛؟]|[${ LETTER }][.:!])${ INLINE_CLOSING }) {2,}(?=${ INLINE_OPENING }[${ LETTER }۰-۹])`, 'gi' ),
+		message: 'More than one space between words: use one',
+		suggest: () => ' '
 	},
 	{
 		id: 'mixed-digits',
@@ -69,9 +83,10 @@ const RULES = [
 // shortcut: lang="…" matching does not handle the same tag nested inside itself; fine for slides.
 const CODE = /```[\s\S]*?```|`[^`\n]*`|<(pre|code|script|style)\b[\s\S]*?<\/\1>|<(\w+)\b[^>]*\blang=["'](?!fa)[^"']*["'][^>]*>[\s\S]*?<\/\2>|<!--\s*reveal-rtl-lint-disable\s*-->[\s\S]*?(<!--\s*reveal-rtl-lint-enable\s*-->|$)/gi;
 
-// Replace code with spaces (newlines kept) so line/column numbers stay right.
+// Replace code with a placeholder character (newlines kept) so line/column numbers stay right.
+// Not with spaces: the rules about spaces would report them.
 function maskCode( text ) {
-	return text.replace( CODE, block => block.replace( /[^\n]/g, ' ' ) );
+	return text.replace( CODE, block => block.replace( /[^\n]/g, '\ufffc' ) );
 }
 
 /**

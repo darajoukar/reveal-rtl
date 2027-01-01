@@ -43,6 +43,28 @@ test( 'space before punctuation: brackets, tags and emphasis', () => {
 	for( const text of clean ) assert.deepEqual( rules( text ), [], text );
 } );
 
+test( 'flags more than one space between Persian words', () => {
+	const flagged = [ 'سلام  دنیا', 'سلام   دنیا', 'سلام،  دنیا', 'تمام شد.  بعد', 'سال  ۱۴۰۴', '«بله»  گفت', 'گفت  «بله»', '<b>سلام</b>  دنیا', 'سلام  <b class="x">دنیا</b>', '**سلام**  **دنیا**' ];
+	for( const text of flagged ) assert.deepEqual( rules( text ), [ 'double-space' ], text );
+	assert.equal( lintPersian( 'سلام  دنیا' )[0].suggestion, ' ' );
+	// Line breaks, indentation, tables, Latin text and masked code are fine
+	const clean = [ 'سلام دنیا', 'سلام  \nدنیا', '<p>\n    سلام\n    دنیا\n</p>', '| سلام  | دنیا  |', 'hello  world', 'تابع `x` را', 'تابع <code>x</code> را', 'واژه <span lang="en">word</span> را', 'سلام <!-- reveal-rtl-lint-disable -->x  y<!-- reveal-rtl-lint-enable --> دنیا' ];
+	for( const text of clean ) assert.deepEqual( rules( text ), [], text );
+} );
+
+test( 'spaces next to block tags are fine, next to inline tags are not', () => {
+	const clean = [ '<td>سلام</td>  <td>دنیا</td>', '<li>سلام</li>  <li>دنیا</li>', '<p>سلام</p>  <p class="x">دنیا</p>', '<div>سلام</div>  دنیا', 'سلام  <div>دنیا</div>', '<td><b>سلام</b></td>  <td><b>دنیا</b></td>', 'سلام  <br>دنیا' ];
+	for( const text of clean ) assert.deepEqual( rules( text ), [], text );
+	const flagged = [ '<b>سلام</b>  دنیا', '<td>سلام  دنیا</td>', '<li><a href="#">سلام</a>  <em>دنیا</em></li>', '<SPAN>سلام</SPAN>  دنیا' ];
+	for( const text of flagged ) assert.deepEqual( rules( text ), [ 'double-space' ], text );
+} );
+
+test( 'space before punctuation: more than one space', () => {
+	for( const text of [ 'سلام  ،', 'سلام   ؟', '<b>سلام</b>  .' ] ) assert.deepEqual( rules( text ), [ 'space-before-punctuation' ], text );
+	assert.equal( lintPersian( 'سلام  ،' )[0].suggestion, '،' );
+	assert.deepEqual( rules( 'تابع `x`، تابع `x` ، سلام  .fragment' ), [] );
+} );
+
 test( 'code is skipped and positions are 1-based', () => {
 	const text = 'خط اول\n```js\nconst ي = 1;\n```\n<code>ك</code> `ي`\nکتاب ها';
 	const issues = lintPersian( text );
